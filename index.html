@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Block Hot 2</title>
+
+    <!-- Mobile / PWA (ignored by desktop browsers) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Block Hot">
+    <meta name="theme-color" content="#0e0e0e">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Block Hot 2 - a Chicago street-hero action platformer">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+
+    <!-- Portrait rotation warning — only visible on mobile in portrait -->
+    <div id="rotate-prompt">
+      <div class="rotate-inner">
+        <div class="rotate-phone">📱</div>
+        <p>Rotate to landscape to play</p>
+      </div>
+    </div>
+
+    <main id="game-wrap">
+      <button id="fullscreen-btn" aria-label="Toggle Fullscreen">⛶ FULLSCREEN</button>
+      <button id="audio-btn" aria-label="Toggle Audio">🔊 SOUND ON</button>
+      <canvas id="game" width="1280" height="720" aria-label="Block Hot 2 game canvas" role="img"></canvas>
+      <div id="loading">
+        <div class="load-title">BLOCK HOT</div>
+        <div class="load-bar-wrap">
+          <div class="load-bar" id="load-bar"></div>
+        </div>
+        <div class="load-text" id="load-text">Loading...</div>
+      </div>
+      <div id="instructions-overlay" class="touch-hidden">
+        <div class="instr-panel">
+          <div class="instr-title">HOW TO PLAY</div>
+
+          <div class="instr-section">
+            <div class="instr-heading">CONTROLS</div>
+            <div class="instr-row">
+              <span class="instr-btn-demo">◀ ▶</span>
+              <span class="instr-label">Move left / right</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo">◀▶</span>
+              <span class="instr-label">Hold DOWN to block attacks</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo btn-a">A</span>
+              <span class="instr-label">Jump (hold for higher jump)</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo btn-a">A A</span>
+              <span class="instr-label">Double tap A to double jump</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo btn-b">B</span>
+              <span class="instr-label">Shoot</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo btn-c">C</span>
+              <span class="instr-label">Dash</span>
+            </div>
+            <div class="instr-row">
+              <span class="instr-btn-demo btn-swap">↻</span>
+              <span class="instr-label">Switch weapon</span>
+            </div>
+          </div>
+
+          <div class="instr-section">
+            <div class="instr-heading">GOALS</div>
+            <div class="instr-text">Collect coins and reach the EXIT</div>
+            <div class="instr-text">Avoid hazards (red warning tiles)</div>
+            <div class="instr-text">Neutralize enemies with your airsoft</div>
+            <div class="instr-text">Find SAFEHOUSES to heal and reduce Heat</div>
+          </div>
+
+          <div class="instr-section">
+            <div class="instr-heading">WATCH OUT</div>
+            <div class="instr-text">★ Stars = Heat level (cops raise it)</div>
+            <div class="instr-text">♥ Hearts = your health</div>
+            <div class="instr-text">Higher Heat = more enemies</div>
+          </div>
+
+          <button class="instr-start" id="instr-start-btn">TAP TO PLAY</button>
+        </div>
+      </div>
+      <div id="ios-fs-hint" style="display:none; position:fixed; bottom:100px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.9); color:#e6e6e6; padding:14px 24px; border-radius:10px; font:14px monospace; text-align:center; z-index:10000; border:1px solid rgba(255,255,255,0.2); max-width:300px;">
+        For true fullscreen on iPhone:<br><br>
+        Tap <strong style="color:#3fa9f5">Share (□↑)</strong> then<br>
+        <strong style="color:#5ad96b">Add to Home Screen</strong>
+      </div>
+
+      <!-- Touch controls — injected by JS only on touch devices -->
+      <div id="touch-ui" class="touch-hidden">
+        <div class="t-dpad">
+          <button class="t-btn t-left" data-key="ArrowLeft">◀</button>
+          <button class="t-btn t-right" data-key="ArrowRight">▶</button>
+        </div>
+        <div class="t-actions">
+          <button class="t-btn t-swap" data-key="KeyE">↻</button>
+          <button class="t-btn t-dash" data-key="KeyC">C</button>
+          <button class="t-btn t-shoot" data-key="KeyX">B</button>
+          <button class="t-btn t-jump" data-key="Space">A</button>
+        </div>
+        <div class="t-top">
+          <button class="t-btn t-sm" data-key="KeyP">⏸</button>
+          <button class="t-btn t-sm" id="fs-btn">⛶</button>
+        </div>
+        <div class="t-overlay" id="touch-overlay">
+          <button class="t-overlay-btn t-continue" data-key="Enter">CONTINUE ▶</button>
+          <button class="t-overlay-btn t-menu" data-key="Escape">MENU</button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+
+    <!-- Mobile layer — only activates on touch devices, desktop never sees it -->
+    <script>
+    (function() {
+      var hasTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      if (!hasTouch) return; // Desktop: stop here, nothing changes
+
+      // Show touch UI
+      var ui = document.getElementById('touch-ui');
+      ui.classList.remove('touch-hidden');
+      document.body.classList.add('has-touch');
+
+      // Touch → keyboard bridge
+      function fireKey(code, type) {
+        window.dispatchEvent(new KeyboardEvent(type, { code: code, bubbles: true }));
+      }
+
+      var buttons = ui.querySelectorAll('.t-btn[data-key]');
+      for (var i = 0; i < buttons.length; i += 1) {
+        (function(btn) {
+          var key = btn.getAttribute('data-key');
+
+          btn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            btn.classList.add('active');
+            fireKey(key, 'keydown');
+            btn._heldKey = key;
+            if (navigator.vibrate) navigator.vibrate(12);
+          }, { passive: false });
+
+          btn.addEventListener('touchend', function(e) {
+            e.preventDefault();
+            btn.classList.remove('active');
+            if (btn._heldKey) {
+              fireKey(btn._heldKey, 'keyup');
+              btn._heldKey = '';
+            }
+          }, { passive: false });
+
+          btn.addEventListener('touchcancel', function() {
+            btn.classList.remove('active');
+            if (btn._heldKey) {
+              fireKey(btn._heldKey, 'keyup');
+              btn._heldKey = '';
+            }
+          });
+        })(buttons[i]);
+      }
+
+      // Show Continue/Menu buttons during non-playing states
+      var overlay = document.getElementById('touch-overlay');
+      if (overlay) {
+        var overlayButtons = overlay.querySelectorAll('.t-overlay-btn[data-key]');
+        for (var j = 0; j < overlayButtons.length; j += 1) {
+          (function(btn) {
+            var key = btn.getAttribute('data-key');
+            btn.addEventListener('touchstart', function(e) {
+              e.preventDefault();
+              btn.classList.add('active');
+              fireKey(key, 'keydown');
+              setTimeout(function() {
+                fireKey(key, 'keyup');
+                btn.classList.remove('active');
+              }, 100);
+            }, { passive: false });
+          })(overlayButtons[j]);
+        }
+
+        setInterval(function() {
+          var gameState = window.__blockhot_state || '';
+          if (gameState === 'menu' || gameState === 'complete' ||
+              gameState === 'gameover' || gameState === 'instructions' ||
+              gameState === 'bossvictory' || gameState === 'bossdefeat') {
+            overlay.classList.add('visible');
+          } else {
+            overlay.classList.remove('visible');
+          }
+        }, 300);
+      }
+
+      // Fullscreen + landscape lock
+      var fsBtn = document.getElementById('fs-btn');
+      if (fsBtn) {
+        fsBtn.addEventListener('touchstart', function(e) {
+          e.preventDefault();
+          if (window.__toggleFullscreen) {
+            window.__toggleFullscreen();
+          }
+        }, { passive: false });
+      }
+
+      // Prevent zoom/scroll on canvas
+      document.getElementById('game').addEventListener('touchstart', function(e) {
+        e.preventDefault();
+      }, { passive: false });
+
+      // First touch starts game (unlocks audio)
+      document.addEventListener('touchstart', function first() {
+        var instructionsOverlay = document.getElementById('instructions-overlay');
+        if (
+          instructionsOverlay &&
+          !instructionsOverlay.classList.contains('touch-hidden') &&
+          instructionsOverlay.style.display !== 'none' &&
+          instructionsOverlay.style.opacity !== '0'
+        ) {
+          return;
+        }
+        fireKey('Enter', 'keydown');
+        setTimeout(function() { fireKey('Enter', 'keyup'); }, 60);
+        document.removeEventListener('touchstart', first);
+      });
+    })();
+    </script>
+
+    <script>
+    var fullscreenBtn = document.getElementById('fullscreen-btn');
+    var touchFullscreenBtn = document.getElementById('fs-btn');
+    var iosHint = document.getElementById('ios-fs-hint');
+    var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    var iosHintTimer = 0;
+
+    function updateFSBtn() {
+      if (!fullscreenBtn) return;
+      if (isStandalone) {
+        fullscreenBtn.style.display = 'none';
+        if (touchFullscreenBtn) {
+          touchFullscreenBtn.style.display = 'none';
+        }
+        return;
+      }
+      fullscreenBtn.style.display = '';
+      if (touchFullscreenBtn) {
+        touchFullscreenBtn.style.display = '';
+      }
+      if (isIOS) {
+        fullscreenBtn.textContent = '⛶ FULL VIEW';
+        return;
+      }
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        fullscreenBtn.textContent = '✕ EXIT FULLSCREEN';
+      } else {
+        fullscreenBtn.textContent = '⛶ FULLSCREEN';
+      }
+    }
+
+    function toggleFullscreen() {
+      if (isStandalone) return;
+      if (isIOS) {
+        window.scrollTo(0, 1);
+        if (iosHint) {
+          iosHint.style.display = 'block';
+          if (iosHintTimer) {
+            clearTimeout(iosHintTimer);
+          }
+          iosHintTimer = setTimeout(function() {
+            iosHint.style.display = 'none';
+          }, 5000);
+        }
+        return;
+      }
+      var el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        var rfs = el.requestFullscreen || el.webkitRequestFullscreen;
+        if (rfs) {
+          var request = rfs.call(el);
+          if (request && typeof request.then === 'function') {
+            request.then(function() {
+              try { screen.orientation.lock('landscape').catch(function(){}); } catch(e) {}
+            }).catch(function(){});
+          } else {
+            try { screen.orientation.lock('landscape').catch(function(){}); } catch(e) {}
+          }
+        }
+      } else {
+        var efs = document.exitFullscreen || document.webkitExitFullscreen;
+        if (efs) efs.call(document);
+      }
+    }
+
+    window.__toggleFullscreen = toggleFullscreen;
+    fullscreenBtn.addEventListener('click', function() {
+      toggleFullscreen();
+    });
+
+    document.addEventListener('fullscreenchange', updateFSBtn);
+    document.addEventListener('webkitfullscreenchange', updateFSBtn);
+    updateFSBtn();
+    </script>
+
+    <script>
+    (function() {
+      var audioBtn = document.getElementById('audio-btn');
+      if (!audioBtn) return;
+      var muted = !!window.__blockhot_muted;
+
+      function applyAudioState() {
+        if (muted) {
+          audioBtn.textContent = '🔇 SOUND OFF';
+          audioBtn.classList.add('muted');
+        } else {
+          audioBtn.textContent = '🔊 SOUND ON';
+          audioBtn.classList.remove('muted');
+        }
+      }
+
+      function setMuted(nextMuted) {
+        muted = !!nextMuted;
+        window.__blockhot_muted = muted;
+        applyAudioState();
+
+        var allAudio = document.querySelectorAll('audio');
+        for (var i = 0; i < allAudio.length; i++) {
+          allAudio[i].muted = muted;
+        }
+
+        if (window.__blockhot_setMuted) {
+          window.__blockhot_setMuted(muted);
+        }
+      }
+
+      window.__blockhot_updateAudioButton = function(nextMuted) {
+        muted = !!nextMuted;
+        applyAudioState();
+      };
+
+      audioBtn.addEventListener('click', function() {
+        setMuted(!muted);
+      });
+
+      audioBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        audioBtn.click();
+      }, { passive: false });
+
+      applyAudioState();
+    })();
+    </script>
+
+    <script>
+    (function() {
+      var overlay = document.getElementById('instructions-overlay');
+      var startBtn = document.getElementById('instr-start-btn');
+      if (!overlay || !startBtn) return;
+
+      var hasTouch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+      var seen = false;
+      try {
+        seen = localStorage.getItem('blockhot_instructions_seen') === '1';
+      } catch (e) {}
+
+      if (hasTouch && !seen) {
+        overlay.classList.remove('touch-hidden');
+      }
+
+      function startGame() {
+        overlay.style.transition = 'opacity 0.3s ease';
+        overlay.style.opacity = '0';
+        setTimeout(function() {
+          overlay.style.display = 'none';
+          overlay.classList.add('touch-hidden');
+        }, 300);
+
+        try {
+          localStorage.setItem('blockhot_instructions_seen', '1');
+        } catch (e) {}
+
+        window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Enter', bubbles: true }));
+        setTimeout(function() {
+          window.dispatchEvent(new KeyboardEvent('keyup', { code: 'Enter', bubbles: true }));
+        }, 60);
+      }
+
+      startBtn.addEventListener('click', function() {
+        startGame();
+      });
+
+      startBtn.addEventListener('touchstart', function(e) {
+        e.preventDefault();
+        startBtn.click();
+      }, { passive: false });
+    })();
+    </script>
+
+    <!-- Service Worker for offline play -->
+    <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    }
+    </script>
+  </body>
+</html>

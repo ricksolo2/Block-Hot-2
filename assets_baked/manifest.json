@@ -1,0 +1,542 @@
+{
+  "grass": {
+    "source": "Grass .png",
+    "sourceSize": [
+      1248,
+      832
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      150,
+      214,
+      662,
+      312
+    ],
+    "anchorOffset": [
+      -329.62,
+      -312.0
+    ],
+    "anchorPoint": [
+      479.62,
+      526.0
+    ],
+    "background": [
+      252,
+      252,
+      252
+    ],
+    "coverage": 0.2288,
+    "file": "grass.png",
+    "size": [
+      662,
+      312
+    ]
+  },
+  "gun_power_up": {
+    "source": "Gun power up.png",
+    "sourceSize": [
+      1248,
+      832
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      199,
+      39,
+      514,
+      572
+    ],
+    "anchorOffset": [
+      -261.55,
+      -572.0
+    ],
+    "anchorPoint": [
+      460.55,
+      611.0
+    ],
+    "background": [
+      246,
+      246,
+      246
+    ],
+    "coverage": 0.1897,
+    "file": "gun_power_up.png",
+    "size": [
+      514,
+      572
+    ]
+  },
+  "mc_shooting_right": {
+    "source": "MC Shooting right.jpg",
+    "sourceSize": [
+      1264,
+      842
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      42,
+      98,
+      919,
+      542
+    ],
+    "anchorOffset": [
+      -440.48,
+      -542.0
+    ],
+    "anchorPoint": [
+      482.48,
+      640.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.1845,
+    "file": "mc_shooting_right.png",
+    "size": [
+      919,
+      542
+    ]
+  },
+  "mc_idle_standing_left": {
+    "source": "MC idle standing left.jpg",
+    "sourceSize": [
+      1024,
+      682
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      385,
+      99,
+      374,
+      541
+    ],
+    "anchorOffset": [
+      -97.02,
+      -541.0
+    ],
+    "anchorPoint": [
+      482.02,
+      640.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.0999,
+    "file": "mc_idle_standing_left.png",
+    "size": [
+      374,
+      541
+    ]
+  },
+  "mc_idle_standing_right": {
+    "source": "MC idle standing right.jpg",
+    "sourceSize": [
+      1264,
+      842
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      365,
+      99,
+      225,
+      467
+    ],
+    "anchorOffset": [
+      -116.77,
+      -467.0
+    ],
+    "anchorPoint": [
+      481.77,
+      566.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.1168,
+    "file": "mc_idle_standing_right.png",
+    "size": [
+      225,
+      467
+    ]
+  },
+  "mc_jumping": {
+    "source": "MC jumping .jpg",
+    "sourceSize": [
+      1264,
+      842
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      313,
+      99,
+      336,
+      453
+    ],
+    "anchorOffset": [
+      -140.74,
+      -453.0
+    ],
+    "anchorPoint": [
+      453.74,
+      552.0
+    ],
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "coverage": 0.1194,
+    "file": "mc_jumping.png",
+    "size": [
+      336,
+      453
+    ]
+  },
+  "mc_jumping_right": {
+    "source": "MC jumping right.png",
+    "sourceSize": [
+      1760,
+      2406
+    ],
+    "bakedCanvas": [
+      468,
+      640
+    ],
+    "trim": [
+      0,
+      0,
+      468,
+      640
+    ],
+    "anchorOffset": [
+      -271.26,
+      -640.0
+    ],
+    "anchorPoint": [
+      271.26,
+      640.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.4892,
+    "file": "mc_jumping_right.png",
+    "size": [
+      468,
+      640
+    ]
+  },
+  "mc_running_left_1": {
+    "source": "MC running left (1).jpg",
+    "sourceSize": [
+      1024,
+      682
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      0,
+      99,
+      961,
+      541
+    ],
+    "anchorOffset": [
+      -408.51,
+      -541.0
+    ],
+    "anchorPoint": [
+      408.51,
+      640.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.1212,
+    "file": "mc_running_left_1.png",
+    "size": [
+      961,
+      541
+    ]
+  },
+  "mc_running_left_2": {
+    "source": "MC running left-2 .jpg",
+    "sourceSize": [
+      1024,
+      682
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      0,
+      99,
+      961,
+      541
+    ],
+    "anchorOffset": [
+      -511.09,
+      -541.0
+    ],
+    "anchorPoint": [
+      511.09,
+      640.0
+    ],
+    "background": [
+      255,
+      255,
+      255
+    ],
+    "coverage": 0.1201,
+    "file": "mc_running_left_2.png",
+    "size": [
+      961,
+      541
+    ]
+  },
+  "mc_running_right_1_jpg": {
+    "source": "MC running right (1) jpg.jpg",
+    "sourceSize": [
+      1264,
+      842
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      291,
+      99,
+      349,
+      460
+    ],
+    "anchorOffset": [
+      -186.47,
+      -460.0
+    ],
+    "anchorPoint": [
+      477.47,
+      559.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.1175,
+    "file": "mc_running_right_1_jpg.png",
+    "size": [
+      349,
+      460
+    ]
+  },
+  "mc_with_gun_1": {
+    "source": "MC with Gun (1) .jpg",
+    "sourceSize": [
+      1264,
+      842
+    ],
+    "bakedCanvas": [
+      961,
+      640
+    ],
+    "trim": [
+      399,
+      99,
+      424,
+      541
+    ],
+    "anchorOffset": [
+      -84.61,
+      -541.0
+    ],
+    "anchorPoint": [
+      483.61,
+      640.0
+    ],
+    "background": [
+      254,
+      254,
+      254
+    ],
+    "coverage": 0.1129,
+    "file": "mc_with_gun_1.png",
+    "size": [
+      424,
+      541
+    ]
+  },
+  "ninja_attacker": {
+    "source": "Ninja Attacker.png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      345,
+      93,
+      261,
+      445
+    ],
+    "anchorOffset": [
+      -133.5,
+      -445.0
+    ],
+    "anchorPoint": [
+      478.5,
+      538.0
+    ],
+    "background": [
+      253,
+      253,
+      254
+    ],
+    "coverage": 0.1149,
+    "file": "ninja_attacker.png",
+    "size": [
+      261,
+      445
+    ]
+  },
+  "police_character": {
+    "source": "Police Character .png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      322,
+      55,
+      348,
+      516
+    ],
+    "anchorOffset": [
+      -137.73,
+      -516.0
+    ],
+    "anchorPoint": [
+      459.73,
+      571.0
+    ],
+    "background": [
+      253,
+      254,
+      254
+    ],
+    "coverage": 0.1368,
+    "file": "police_character.png",
+    "size": [
+      348,
+      516
+    ]
+  },
+  "snake_in_grass": {
+    "source": "Snake in Grass.png",
+    "sourceSize": [
+      1536,
+      1024
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      150,
+      125,
+      661,
+      401
+    ],
+    "anchorOffset": [
+      -329.58,
+      -401.0
+    ],
+    "anchorPoint": [
+      479.58,
+      526.0
+    ],
+    "background": [
+      253,
+      253,
+      254
+    ],
+    "coverage": 0.2615,
+    "file": "snake_in_grass.png",
+    "size": [
+      661,
+      401
+    ]
+  },
+  "health_power_up": {
+    "source": "health power up.png",
+    "sourceSize": [
+      1248,
+      832
+    ],
+    "bakedCanvas": [
+      960,
+      640
+    ],
+    "trim": [
+      200,
+      41,
+      514,
+      572
+    ],
+    "anchorOffset": [
+      -261.33,
+      -572.0
+    ],
+    "anchorPoint": [
+      461.33,
+      613.0
+    ],
+    "background": [
+      247,
+      248,
+      247
+    ],
+    "coverage": 0.1901,
+    "file": "health_power_up.png",
+    "size": [
+      514,
+      572
+    ]
+  }
+}

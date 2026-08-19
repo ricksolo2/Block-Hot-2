@@ -1,0 +1,564 @@
+/* Block Hot 2 web shell. The game itself renders at 1280x720. */
+
+
+/* === DESKTOP (Original — Untouched) === */
+
+:root {
+  --bg: #11100f;
+  --fg: #f2e6cf;
+  --accent: #ef4b32;
+  --gold: #ffc857;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(115deg, transparent 0 48%, rgba(239, 75, 50, 0.08) 48% 52%, transparent 52%),
+    radial-gradient(circle at 18% 18%, #34302a, #171513 48%, #090908 78%);
+  background-size: 220px 220px, auto;
+  color: var(--fg);
+  font-family: "Trebuchet MS", "Lucida Sans", sans-serif;
+}
+
+#game-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+#game {
+  width: min(calc(100vw - 32px), 1280px);
+  max-height: calc(100vh - 32px);
+  border: 3px solid #4e4035;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 200, 87, 0.12);
+  image-rendering: auto;
+  background: #121212;
+}
+
+.load-title {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.load-bar-wrap {
+  width: 200px;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.load-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #e85858, #f2d64b);
+  border-radius: 3px;
+  transition: width 0.15s ease;
+}
+
+.load-text {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+#loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #090909;
+  z-index: 100;
+}
+
+#instructions-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.instr-panel {
+  background: rgba(20, 20, 20, 0.95);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 20px 28px;
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.instr-title {
+  font-family: monospace;
+  font-size: 20px;
+  font-weight: bold;
+  color: #e85858;
+  text-align: center;
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.instr-heading {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: #f2d64b;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  margin-top: 14px;
+}
+
+.instr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.instr-btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 0 8px;
+}
+
+.btn-a { border-color: rgba(90, 217, 107, 0.5); color: #5ad96b; }
+.btn-b { border-color: rgba(232, 88, 88, 0.5); color: #e85858; }
+.btn-c { border-color: rgba(63, 169, 245, 0.5); color: #3fa9f5; }
+.btn-swap { border-color: rgba(242, 214, 75, 0.5); color: #f2d64b; }
+
+.instr-label {
+  font-family: monospace;
+  font-size: 12px;
+  color: #cccccc;
+}
+
+.instr-text {
+  font-family: monospace;
+  font-size: 11px;
+  color: #aaaaaa;
+  margin-bottom: 6px;
+  padding-left: 8px;
+}
+
+.instr-start {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: rgba(232, 88, 88, 0.3);
+  border: 2px solid #e85858;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: monospace;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Fullscreen button — always visible on all devices */
+#fullscreen-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#fullscreen-btn:hover {
+  background: rgba(232, 88, 88, 0.4);
+  border-color: rgba(232, 88, 88, 0.6);
+  color: #ffffff;
+}
+
+#audio-btn {
+  position: fixed;
+  top: 10px;
+  left: 170px;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+#audio-btn:hover {
+  background: rgba(63, 169, 245, 0.4);
+  border-color: rgba(63, 169, 245, 0.6);
+  color: #ffffff;
+}
+
+#audio-btn.muted {
+  color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Hide when already in fullscreen (the Escape key exits) */
+:fullscreen #fullscreen-btn,
+:-webkit-full-screen #fullscreen-btn {
+  display: none;
+}
+
+/* On mobile touch devices, make it bigger and easier to tap */
+.has-touch #fullscreen-btn {
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+.has-touch #audio-btn {
+  font-size: 13px;
+  padding: 10px 18px;
+  border-radius: 8px;
+}
+
+
+/* ============================================================
+   === MOBILE ADDITIONS (Only active on touch devices) ===
+   Everything below is gated by .has-touch on body or media queries.
+   Desktop users never see any of this.
+   ============================================================ */
+
+/* --- Global mobile overrides --- */
+.has-touch {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.has-touch #game-wrap {
+  padding: 0;
+  gap: 0;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+}
+
+.has-touch #game {
+  border: none;
+  box-shadow: none;
+  cursor: none;
+}
+
+
+/* --- Touch Controls --- */
+
+.touch-hidden { display: none !important; }
+
+#touch-ui {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* D-Pad — bottom left */
+.t-dpad {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+/* Action buttons — bottom right (2x2 grid) */
+.t-actions {
+  position: fixed;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: 68px 68px;
+  grid-template-rows: 68px 68px;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+/* Grid positions: swap=top-left, dash=top-right, shoot=bottom-left, jump=bottom-right */
+.t-swap  { grid-column: 1; grid-row: 1; }
+.t-dash  { grid-column: 2; grid-row: 1; }
+.t-shoot { grid-column: 1; grid-row: 2; }
+.t-jump  { grid-column: 2; grid-row: 2; }
+
+/* Top bar — pause + fullscreen */
+.t-top {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: calc(8px + env(safe-area-inset-right, 0px));
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+/* Base button */
+.t-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 22px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  transition: transform 0.06s, background 0.06s;
+}
+
+.t-btn.active {
+  transform: scale(0.88);
+  background: rgba(232, 88, 88, 0.45);
+  border-color: rgba(232, 88, 88, 0.6);
+  color: #fff;
+}
+
+/* D-pad buttons — wider rectangles */
+.t-left, .t-right {
+  border-radius: 16px;
+  width: 80px;
+  height: 62px;
+}
+
+/* Small buttons (pause, fullscreen) */
+.t-sm {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 18px !important;
+}
+
+/* Overlay buttons for level complete / game over / menu screens */
+.t-overlay {
+  display: none;
+  position: fixed;
+  bottom: calc(40% + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+  z-index: 60;
+}
+
+.t-overlay.visible {
+  display: flex;
+}
+
+.t-overlay-btn {
+  width: 200px;
+  height: 50px;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.7);
+  color: #e6e6e6;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: monospace;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.t-overlay-btn.active {
+  background: rgba(232, 88, 88, 0.5);
+  border-color: rgba(232, 88, 88, 0.7);
+}
+
+.t-continue {
+  border-color: rgba(90, 217, 107, 0.4);
+  color: #5ad96b;
+}
+
+.t-menu {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #888888;
+  height: 40px;
+  font-size: 13px;
+}
+
+/* Color coding for action buttons */
+.t-jump {
+  border-color: rgba(90, 217, 107, 0.35);
+  color: rgba(90, 217, 107, 0.65);
+}
+.t-jump.active {
+  background: rgba(90, 217, 107, 0.35);
+  border-color: rgba(90, 217, 107, 0.6);
+}
+
+.t-shoot {
+  border-color: rgba(232, 88, 88, 0.35);
+  color: rgba(232, 88, 88, 0.65);
+}
+.t-shoot.active {
+  background: rgba(232, 88, 88, 0.35);
+  border-color: rgba(232, 88, 88, 0.6);
+}
+
+.t-dash {
+  border-color: rgba(63, 169, 245, 0.35);
+  color: rgba(63, 169, 245, 0.55);
+}
+.t-dash.active {
+  background: rgba(63, 169, 245, 0.35);
+  border-color: rgba(63, 169, 245, 0.6);
+}
+
+.t-swap {
+  border-color: rgba(242, 214, 75, 0.35);
+  color: rgba(242, 214, 75, 0.55);
+  font-size: 20px;
+}
+.t-swap.active {
+  background: rgba(242, 214, 75, 0.35);
+  border-color: rgba(242, 214, 75, 0.6);
+}
+
+
+/* --- Portrait Rotation Prompt --- */
+
+#rotate-prompt {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: #090909;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #666;
+}
+
+#rotate-prompt p {
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-top: 12px;
+}
+
+.rotate-phone {
+  font-size: 44px;
+  animation: spinHint 2.5s ease-in-out infinite;
+}
+
+@keyframes spinHint {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(90deg); }
+}
+
+/* Show rotation prompt ONLY on mobile portrait */
+@media (max-aspect-ratio: 1/1) and (hover: none) and (pointer: coarse) {
+  #rotate-prompt {
+    display: flex !important;
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 99999;
+  }
+  #game-wrap { display: none; }
+  #touch-ui { display: none !important; }
+}
+
+
+/* --- Mobile Canvas Scaling --- */
+
+/* Landscape mobile: canvas fills screen */
+@media (hover: none) and (pointer: coarse) {
+  .has-touch #game {
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+}
+
+/* Smaller phones — shrink buttons */
+@media (max-height: 400px) and (hover: none) {
+  .t-btn { width: 56px; height: 56px; font-size: 18px; }
+  .t-left, .t-right { width: 66px; height: 52px; }
+  .t-actions { grid-template-columns: 56px 56px; grid-template-rows: 56px 56px; gap: 8px; }
+  .t-sm { width: 36px !important; height: 36px !important; font-size: 15px !important; }
+}
+
+@media (max-height: 340px) and (hover: none) {
+  .t-btn { width: 48px; height: 48px; font-size: 15px; }
+  .t-left, .t-right { width: 56px; height: 44px; }
+  .t-actions { grid-template-columns: 48px 48px; grid-template-rows: 48px 48px; gap: 6px; }
+}
+
+/* --- Fullscreen Mode --- */
+
+:fullscreen #game,
+:-webkit-full-screen #game {
+  width: min(100vw, calc(100vh * 16 / 9)) !important;
+  height: auto !important;
+  max-height: 100vh;
+  border: none;
+  box-shadow: none;
+}
+
+:fullscreen body,
+:-webkit-full-screen body {
+  background: #000;
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Block Hot 2",
+  "short_name": "Block Hot 2",
+  "description": "A Chicago-themed retro 2D action platformer",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#11100f",
+  "theme_color": "#ef4b32",
+  "categories": ["games"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
